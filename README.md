@@ -4,6 +4,8 @@ A hands-on TypeScript starter kit for exploring the [Recipe API](https://recipe-
 
 Clone this repo, add your API key, and run interactive scripts to discover recipes, search, filter, and fetch full recipe details.
 
+> **Building an app?** Use the official [`@recipe-api/sdk`](https://github.com/recipe-api/javascript-sdk) — zero dependencies, full TypeScript types, automatic retry/backoff. This starter kit stays intentionally minimal for learning the raw REST surface.
+
 ## Quick Start
 
 ### Prerequisites
