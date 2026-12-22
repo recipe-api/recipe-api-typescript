@@ -4,7 +4,7 @@ A hands-on TypeScript starter kit for exploring the [Recipe API](https://recipe-
 
 Clone this repo, add your API key, and run interactive scripts to discover recipes, search, filter, and fetch full recipe details.
 
-> **Building an app?** Use the official [`@recipe-api/sdk`](https://github.com/recipe-api/javascript-sdk) — zero dependencies, full TypeScript types, automatic retry/backoff. This starter kit stays intentionally minimal for learning the raw REST surface.
+> **Building an app?** Use the official [`@recipe-api/sdk`](https://github.com/recipe-api/javascript-sdk) (installed from GitHub, not npm) — zero dependencies, full TypeScript types, automatic retry/backoff. This starter kit stays intentionally minimal for learning the raw REST surface.
 
 ## Quick Start
 
@@ -12,7 +12,7 @@ Clone this repo, add your API key, and run interactive scripts to discover recip
 
 - Node.js 18 or higher
 - npm
-- Recipe API key ([get one free](https://recipe-api.com))
+- Recipe API key ([get a free evaluation key](https://recipe-api.com/signup))
 
 ### Setup
 
@@ -34,16 +34,18 @@ npm run categories
 
 ## Available Scripts
 
-| Script | Command | Description | Cost |
-|--------|---------|-------------|------|
-| Dietary | `npm run categories` | List dietary filters (Vegetarian, Vegan, etc.) | Free |
-| Cuisines | `npm run cuisines` | List available cuisines | Free |
-| Browse | `npm run browse` | Browse recipes with pagination | Free |
-| Search | `npm run search -- --q="..."` | Search recipes by keyword | Free |
-| Filter | `npm run filter -- --cuisine="..."` | Filter by multiple criteria | Free |
-| Recipe | `npm run recipe -- --id="..."` | Get full recipe details | 1 credit |
-| Ingredient Categories | `npm run ingredient-categories` | List ingredient categories | Free |
-| Ingredients | `npm run ingredients -- --q="..."` | Search 10,000+ ingredients | Free |
+Each successful run uses one request from your plan's allowance.
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| Dietary | `npm run categories` | List dietary filters (Vegetarian, Vegan, etc.) |
+| Cuisines | `npm run cuisines` | List available cuisines |
+| Browse | `npm run browse` | Browse recipes with pagination |
+| Search | `npm run search -- --q="..."` | Search recipes by keyword |
+| Filter | `npm run filter -- --cuisine="..."` | Filter by multiple criteria |
+| Recipe | `npm run recipe -- --id="..."` | Get full recipe details |
+| Ingredient Categories | `npm run ingredient-categories` | List ingredient categories |
+| Ingredients | `npm run ingredients -- --q="..."` | Search 10,000+ ingredients |
 
 ## Usage Examples
 
@@ -83,7 +85,7 @@ npm run search -- --q="quick breakfast" --page=2
 # By cuisine
 npm run filter -- --cuisine="Italian"
 
-# By difficulty (Beginner, Intermediate, Advanced)
+# By difficulty (Easy, Intermediate, Advanced, Professional)
 npm run filter -- --difficulty="Intermediate"
 
 # Combined filters
@@ -104,7 +106,7 @@ npm run filter -- --category="Breakfast" \
 # Find a recipe ID first
 npm run search -- --q="lasagna"
 
-# Then fetch full details (costs 1 credit)
+# Then fetch full details
 npm run recipe -- --id=c0582be3-10bf-4077-ba54-b6ff6f236e53
 ```
 
@@ -119,20 +121,13 @@ npm run ingredients -- --q="chicken"
 
 # Filter by category
 npm run ingredients -- --category="Vegetables"
-
-# Use ingredient IDs to filter recipes
-npm run filter -- --ingredients="<ingredient-id-1>,<ingredient-id-2>"
 ```
 
-## Understanding API Credits
+The API can also filter recipes by ingredient IDs (`/api/v1/recipes?ingredients=<id-1>,<id-2>`). The `filter` script does not pass that parameter yet.
 
-The Recipe API uses a credit system:
+## Understanding API Usage
 
-| Endpoint Type | Cost |
-|--------------|------|
-| Discovery (dietary flags, cuisines) | Free |
-| Browse & Search | Free |
-| Full Recipe Details | 1 credit |
+Every successful call uses one request: lists, search and full recipes alike. Failed calls are free. Fetching a full recipe also counts towards your plan's unique recipes. Where the `recipe` script prints "1 credit", it means one request.
 
 Your usage is shown after fetching a full recipe:
 
@@ -142,12 +137,12 @@ Monthly remaining: 4,999
 Daily remaining:   499
 ```
 
-Check your quota at [recipe-api.com](https://recipe-api.com).
+Check your quota in the [dashboard](https://recipe-api.com/keys), and the limits of each plan at [recipe-api.com/pricing](https://recipe-api.com/pricing).
 
 ## Project Structure
 
 ```
-recipe-api-starter/
+recipe-api-typescript/
 ├── .env.example           # API key template
 ├── package.json           # Scripts and dependencies
 ├── tsconfig.json          # TypeScript configuration
@@ -203,7 +198,7 @@ API keys should start with `rapi_`. Check for extra spaces or characters.
 
 ### "Rate limit exceeded"
 
-You've hit your daily or monthly limit. Check your dashboard for reset times.
+You've hit your per-minute, daily or billing-period limit. Check your dashboard for reset times.
 
 ### "Resource not found"
 
